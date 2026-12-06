@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pride Nights changelog | hannahcodes</title>
+    <link rel="stylesheet" href="./src/css/main.css">
+    <link rel="icon" href="https://cdn.hannahcodes.co.uk/images/home/hc-logo.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="theme-pride-nights">
+    <div class="app-layout">
+        <aside class="sidebar" aria-label="Project navigation">
+            <a class="sidebar-brand" href="index.html">hannahcodes <span>CHANGELOG</span></a>
+            <details class="sidebar-menu" open>
+                <summary class="mobile-menu-toggle">Browse projects &amp; versions</summary>
+                <nav class="sidebar-nav">
+                    <p class="sidebar-label">PROJECTS</p>
+                    <ul class="sidebar-project-links">
+                        <li><a href="updates.hannahcodes.co.uk/hannahcodes.html">hannahcodes</a></li>
+                        <li><a href="updates.hannahcodes.co.uk/GitQuest.html">GitQuest</a></li>
+                        <li><a href="updates.hannahcodes.co.uk/adventures-at-pride.html">Adventures at Pride</a></li>
+                        <li><a href="index.html" aria-current="page">Pride Nights
+                                <span>current</span></a></li>
+                    </ul>
+                    <details class="sidebar-group" open>
+                        <summary>Pride Nights versions</summary>
+                        <ul class="sidebar-version-list">
+                            <li><a href="#v1">V1.0.0</a></li>
+                        </ul>
+                    </details>
+                </nav>
+            </details>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-shell project-page-shell">
+                <header class="topbar">
+                    <div class="brand">Pride Nights <span>/ changelog</span></div>
+                    <a class="home-button" href="https://updates.hannahcodes.co.uk/index.html">All projects</a>
+                </header>
+
+                <section class="hero project-hero" id="home-title">
+                    <div class="hero-copy">
+                        <p class="eyebrow">Project changelog</p>
+                        <h1>Pride Nights</h1>
+                        <p class="subtitle">Release notes, improvements, and milestones for Pride Nights.</p>
+                    </div>
+                </section>
+
+                <p class="last-updated">Release history</p>
+                <div class="changelog" id="releases" aria-label="Pride Nights release history">
+                    <hr id="v1">
+                    <article class="version">
+                        <h2>V1.0.0</h2>
+                        <p class="version_date">Initial release</p>
+                        <ul>
+                            <li>First version of Pride Nights.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        const mobileMenu = document.querySelector(".sidebar-menu");
+        const isMobileMenu = window.matchMedia("(max-width: 760px)");
+        let previousViewportMode = isMobileMenu.matches;
+        if (previousViewportMode) mobileMenu.removeAttribute("open");
+
+        window.addEventListener("resize", () => {
+            const isMobile = isMobileMenu.matches;
+            if (isMobile === previousViewportMode) return;
+
+            previousViewportMode = isMobile;
+            if (isMobile) mobileMenu.removeAttribute("open");
+            else mobileMenu.setAttribute("open", "");
+        });
+
+        mobileMenu.querySelector(".sidebar-nav").addEventListener("click", (event) => {
+            if (isMobileMenu.matches && event.target.closest("a")) {
+                mobileMenu.removeAttribute("open");
+            }
+        });
+    </script>
+</body>
+
+</html>
